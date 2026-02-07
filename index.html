@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KJSKB Web Dummy - Testing Automation</title>
+    <!-- Select2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .user-info {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .user-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin-bottom: 10px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #4a6cf7;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .automation-panel {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .automation-panel h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            color: #4a6cf7;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-label input[type="radio"] {
+            margin: 0;
+        }
+
+        .dropdown-group {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            padding: 12px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4a6cf7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a5ce5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(58, 92, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .log-panel {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+        }
+
+        .log-time {
+            color: #888;
+        }
+
+        .search-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-active {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .status-inactive {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Menu -->
+        <div class="sidebar">
+            <div class="user-info">
+                <h3>Yusuf Jamaludin Fiksa</h3>
+                <p>Operator KJSKB</p>
+            </div>
+            <ul class="menu">
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#">Pengumuman Klarifikasi</a></li>
+                <li><a href="#">Berkas</a></li>
+                <li><a href="#">Informasi Berkas</a></li>
+                <li><a href="#" id="menuBuatBerkas">Membuat Berkas Baru</a></li>
+                <li><a href="#" id="menuMelengkapiBerkas">Melengkapi Berkas</a></li>
+                <li><a href="#">Pengolahan Gambar Ukur</a></li>
+                <li><a href="#">Upload File</a></li>
+                <li><a href="#">Melengkapi Bidang Tanah</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 id="pageTitle">Mencari Berkas Pengukuran</h1>
+                <div>
+                    <span class="status-active">● Online</span>
+                </div>
+            </div>
+
+            <!-- Automation Control Panel -->
+            <div class="automation-panel">
+                <h3>Zio Automation - Testing Panel</h3>
+                <div class="search-section">
+                    <h4>Pencarian Berkas</h4>
+                    <div class="search-input">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Masukkan nomor berkas...">
+                        <button class="btn btn-primary" onclick="searchFile()">Cari</button>
+                    </div>
+                    
+                    <div class="table-container" id="searchResults" style="display: none;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Berkas</th>
+                                    <th>Kantor Pertanahan</th>
+                                    <th>Pemohon</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                                <!-- Results will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form for Data Entry -->
+            <div id="dataEntryForm" style="display: none;">
+                <!-- Alert Messages -->
+                <div id="successAlert" class="alert alert-success">
+                    ✓ Data berhasil ditambahkan!
+                </div>
+                <div id="errorAlert" class="alert alert-error">
+                    ✗ Terjadi kesalahan. Silakan cek kembali.
+                </div>
+
+                <!-- Tipe Pemohon -->
+                <div class="form-section">
+                    <h3>Tipe Pemohon</h3>
+                    <div class="dropdown-group">
+                        <button class="dropdown-btn" id="applicantTypeBtn">
+                            <span id="selectedType">Pilih Tipe Pemohon</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="dropdown-content" id="applicantTypeDropdown">
+                            <div class="dropdown-item" onclick="selectApplicantType('Perorangan')">Perorangan</div>
+                            <div class="dropdown-item" onclick="selectApplicantType('Perorangan tanpa cek NIK')">Perorangan tanpa cek NIK</div>
+                            <div class="dropdown-item" onclick="selectApplicantType('Instansi Pemerintah')">Instansi Pemerintah</div>
+                            <div class="dropdown-item" onclick="selectApplicantType('Badan Hukum')">Badan Hukum</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Pribadi -->
+                <div class="form-section">
+                    <h3>Data Pribadi</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tNIK">NIK (Nomor Induk Kependudukan)</label>
+                            <input type="text" id="tNIK" class="form-control" placeholder="16 digit NIK">
+                        </div>
+                        <div class="form-group">
+                            <label for="tNAMA_LENGKAP">Nama Lengkap</label>
+                            <input type="text" id="tNAMA_LENGKAP" class="form-control" placeholder="Nama lengkap sesuai KTP">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tTEMPAT_LAHIR">Tempat Lahir</label>
+                            <input type="text" id="tTEMPAT_LAHIR" class="form-control" placeholder="Kota/Kabupaten lahir">
+                        </div>
+                        <div class="form-group">
+                            <label for="tTANGGAL_LAHIR">Tanggal Lahir</label>
+                            <input type="text" id="tTANGGAL_LAHIR" class="form-control" placeholder="DD/MM/YYYY">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="JENIS_KELAMIN" value="L">
+                                    Laki-laki
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="JENIS_KELAMIN" value="P">
+                                    Perempuan
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tGOLONGAN_DARAH">Golongan Darah</label>
+                            <input type="text" id="tGOLONGAN_DARAH" class="form-control" placeholder="A/B/AB/O">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tAGAMA">Agama</label>
+                            <input type="text" id="tAGAMA" class="form-control" placeholder="Agama">
+                        </div>
+                        <div class="form-group">
+                            <label for="tSTATUS_KAWIN">Status Kawin</label>
+                            <input type="text" id="tSTATUS_KAWIN" class="form-control" placeholder="Status kawin">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Alamat -->
+                <div class="form-section">
+                    <h3>Data Alamat</h3>
+                    <div class="form-group">
+                        <label for="tALAMAT">Alamat</label>
+                        <textarea id="tALAMAT" class="form-control" rows="2" placeholder="Alamat lengkap"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tDUSUN">Dusun</label>
+                            <input type="text" id="tDUSUN" class="form-control" placeholder="Nama dusun">
+                        </div>
+                        <div class="form-group">
+                            <label for="tLOKASI">Lokasi</label>
+                            <input type="text" id="tLOKASI" class="form-control" placeholder="Kelurahan/Kecamatan">
+                        </div>
+                        <div class="form-group">
+                            <label for="tKODE_POS">Kode Pos</label>
+                            <input type="text" id="tKODE_POS" class="form-control" placeholder="5 digit kode pos">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Pekerjaan -->
+                <div class="form-section">
+                    <h3>Data Pekerjaan</h3>
+                    <div class="form-group">
+                        <label for="tJENIS_PEKERJAAN">Jenis Pekerjaan</label>
+                        <select id="tJENIS_PEKERJAAN" class="form-control" style="width: 100%;">
+                            <option value="">Pilih Pekerjaan</option>
+                            <option value="Tidak Bekerja">Tidak Bekerja</option>
+                            <option value="Pelajar/Mahasiswa">Pelajar/Mahasiswa</option>
+                            <option value="PNS">PNS</option>
+                            <option value="TNI/Polri">TNI/Polri</option>
+                            <option value="Karyawan Swasta">Karyawan Swasta</option>
+                            <option value="Wiraswasta">Wiraswasta</option>
+                            <option value="Petani">Petani</option>
+                            <option value="Nelayan">Nelayan</option>
+                            <option value="Pensiunan">Pensiunan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goBack()">Kembali</button>
+                    <button class="btn btn-primary" onclick="submitForm()">Tambah</button>
+                    <button class="btn btn-primary" onclick="autoFill()" style="background: #28a745;">Auto Fill Test</button>
+                </div>
+
+                <!-- Automation Log -->
+                <div class="log-panel" id="logPanel">
+                    <div class="log-entry">
+                        <span class="log-time">[22:10:38]</span> - Klik Tombol Tambah...
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">[22:10:40]</span> - ✓ Data berhasil ditambahkan untuk NURYARI
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">[22:10:41]</span> - Kembali ke halaman pencarian...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Select2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    
+    <script>
+        // Inisialisasi Select2
+        $(document).ready(function() {
+            $('#tJENIS_PEKERJAAN').select2({
+                placeholder: "Pilih Pekerjaan",
+                allowClear: true
+            });
+
+            // Event listener untuk dropdown tipe pemohon
+            document.getElementById('applicantTypeBtn').addEventListener('click', function() {
+                document.getElementById('applicantTypeDropdown').classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', function(e) {
+                if (!e.target.matches('.dropdown-btn')) {
+                    var dropdowns = document.getElementsByClassName('dropdown-content');
+                    for (var i = 0; i < dropdowns.length; i++) {
+                        dropdowns[i].classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Data dummy untuk pencarian
+        const dummyData = [
+            { berkas: '129509/2025', kantor: 'Kabupaten Banjarnegara', pemohon: 'BUDI SANTOSO' },
+            { berkas: '129510/2025', kantor: 'Kota Malang', pemohon: 'SITI AMINAH' },
+            { berkas: '129511/2025', kantor: 'Kabupaten Malang', pemohon: 'AGUS SETIAWAN' },
+            { berkas: '129512/2025', kantor: 'Kota Batu', pemohon: 'RINA WULANDARI' },
+            { berkas: '125909/2025', kantor: 'Kabupaten Malang', pemohon: 'TURYONO' }
+        ];
+
+        // Fungsi pencarian berkas
+        function searchFile() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const resultsBody = document.getElementById('resultsBody');
+            const searchResults = document.getElementById('searchResults');
+            
+            resultsBody.innerHTML = '';
+            
+            if (searchTerm === '') {
+                // Show all data
+                dummyData.forEach((item, index) => {
+                    const row = `<tr>
+                        <td>${index + 1}</td>
+                        <td>${item.berkas}</td>
+                        <td>${item.kantor}</td>
+                        <td>${item.pemohon}</td>
+                        <td><button class="btn btn-primary" onclick="selectFile('${item.berkas}')">Pilih</button></td>
+                    </tr>`;
+                    resultsBody.innerHTML += row;
+                });
+            } else {
+                // Filter data
+                const filteredData = dummyData.filter(item => 
+                    item.berkas.includes(searchTerm)
+                );
+                
+                if (filteredData.length > 0) {
+                    filteredData.forEach((item, index) => {
+                        const row = `<tr>
+                            <td>${index + 1}</td>
+                            <td>${item.berkas}</td>
+                            <td>${item.kantor}</td>
+                            <td>${item.pemohon}</td>
+                            <td><button class="btn btn-primary" onclick="selectFile('${item.berkas}')">Pilih</button></td>
+                        </tr>`;
+                        resultsBody.innerHTML += row;
+                    });
+                } else {
+                    resultsBody.innerHTML = `<tr><td colspan="5" style="text-align: center;">Tidak ditemukan</td></tr>`;
+                }
+            }
+            
+            searchResults.style.display = 'block';
+        }
+
+        // Fungsi memilih file
+        function selectFile(berkas) {
+            document.getElementById('pageTitle').textContent = 'Entri Berkas - ' + berkas;
+            document.getElementById('dataEntryForm').style.display = 'block';
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchInput').value = berkas;
+            
+            addLog(`Memproses berkas: ${berkas}`);
+        }
+
+        // Fungsi memilih tipe pemohon
+        function selectApplicantType(type) {
+            document.getElementById('selectedType').textContent = type;
+            document.getElementById('applicantTypeDropdown').classList.remove('show');
+            
+            if (type === 'Perorangan tanpa cek NIK') {
+                document.getElementById('tNIK').disabled = false;
+                document.getElementById('tNIK').placeholder = "NIK (opsional)";
+            } else {
+                document.getElementById('tNIK').disabled = false;
+                document.getElementById('tNIK').placeholder = "16 digit NIK";
+            }
+            
+            addLog(`Mengganti tipe pemohon: ${type}`);
+        }
+
+        // Fungsi kembali ke halaman pencarian
+        function goBack() {
+            document.getElementById('pageTitle').textContent = 'Mencari Berkas Pengukuran';
+            document.getElementById('dataEntryForm').style.display = 'none';
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchInput').value = '';
+            clearForm();
+            addLog("Kembali ke halaman pencarian...");
+        }
+
+        // Fungsi submit form
+        function submitForm() {
+            // Validasi
+            const nama = document.getElementById('tNAMA_LENGKAP').value;
+            const tipe = document.getElementById('selectedType').textContent;
+            
+            if (tipe === 'Pilih Tipe Pemohon') {
+                showAlert('error', 'Silakan pilih tipe pemohon terlebih dahulu');
+                return;
+            }
+            
+            if (!nama.trim()) {
+                showAlert('error', 'Nama lengkap harus diisi');
+                return;
+            }
+            
+            // Simulasi proses submit
+            showAlert('success', 'Sedang memproses...');
+            
+            setTimeout(() => {
+                showAlert('success', `✓ Data berhasil ditambahkan untuk ${nama}`);
+                addLog(`✓ Data berhasil ditambahkan untuk ${nama}`);
+                
+                // Auto clear form after 2 seconds
+                setTimeout(() => {
+                    clearForm();
+                    document.getElementById('successAlert').style.display = 'none';
+                    goBack();
+                }, 2000);
+            }, 1500);
+        }
+
+        // Fungsi auto fill untuk testing
+        function autoFill() {
+            // Data contoh dari CSV yang Anda miliki
+            document.getElementById('selectedType').textContent = 'Perorangan tanpa cek NIK';
+            document.getElementById('tNIK').value = '3302070101010001';
+            document.getElementById('tNAMA_LENGKAP').value = 'BUDI SANTOSO';
+            document.getElementById('tALAMAT').value = 'JL. MERDEKA NO. 10, RT 01 RW 03';
+            document.getElementById('tLOKASI').value = 'MALANG';
+            document.getElementById('tKODE_POS').value = '65145';
+            document.getElementById('tTEMPAT_LAHIR').value = 'MALANG';
+            document.getElementById('tDUSUN').value = 'DUSUN KRAJAN';
+            document.getElementById('tTANGGAL_LAHIR').value = '01/07/1967';
+            document.getElementById('tGOLONGAN_DARAH').value = 'O';
+            document.getElementById('tAGAMA').value = 'ISLAM';
+            document.getElementById('tSTATUS_KAWIN').value = 'KAWIN';
+            
+            // Select pekerjaan
+            $('#tJENIS_PEKERJAAN').val('Tidak Bekerja').trigger('change');
+            
+            // Select jenis kelamin
+            document.querySelector('input[name="JENIS_KELAMIN"][value="L"]').checked = true;
+            
+            addLog("Form diisi otomatis dengan data contoh");
+        }
+
+        // Fungsi clear form
+        function clearForm() {
+            document.getElementById('selectedType').textContent = 'Pilih Tipe Pemohon';
+            document.getElementById('tNIK').value = '';
+            document.getElementById('tNAMA_LENGKAP').value = '';
+            document.getElementById('tALAMAT').value = '';
+            document.getElementById('tLOKASI').value = '';
+            document.getElementById('tKODE_POS').value = '';
+            document.getElementById('tTEMPAT_LAHIR').value = '';
+            document.getElementById('tDUSUN').value = '';
+            document.getElementById('tTANGGAL_LAHIR').value = '';
+            document.getElementById('tGOLONGAN_DARAH').value = '';
+            document.getElementById('tAGAMA').value = '';
+            document.getElementById('tSTATUS_KAWIN').value = '';
+            $('#tJENIS_PEKERJAAN').val('').trigger('change');
+            
+            const radios = document.querySelectorAll('input[name="JENIS_KELAMIN"]');
+            radios.forEach(radio => radio.checked = false);
+        }
+
+        // Fungsi show alert
+        function showAlert(type, message) {
+            const successAlert = document.getElementById('successAlert');
+            const errorAlert = document.getElementById('errorAlert');
+            
+            if (type === 'success') {
+                successAlert.textContent = '✓ ' + message;
+                successAlert.style.display = 'block';
+                errorAlert.style.display = 'none';
+            } else {
+                errorAlert.textContent = '✗ ' + message;
+                errorAlert.style.display = 'block';
+                successAlert.style.display = 'none';
+            }
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                successAlert.style.display = 'none';
+                errorAlert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Fungsi add log
+        function addLog(message) {
+            const logPanel = document.getElementById('logPanel');
+            const now = new Date();
+            const timeString = `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}]`;
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `<span class="log-time">${timeString}</span> - ${message}`;
+            
+            logPanel.appendChild(logEntry);
+            logPanel.scrollTop = logPanel.scrollHeight;
+        }
+
+        // Event listener untuk menu
+        document.getElementById('menuBuatBerkas').addEventListener('click', function(e) {
+            e.preventDefault();
+            addLog("Navigasi ke: Membuat Berkas Baru");
+        });
+
+        document.getElementById('menuMelengkapiBerkas').addEventListener('click', function(e) {
+            e.preventDefault();
+            addLog("Navigasi ke: Melengkapi Berkas");
+            document.getElementById('searchInput').focus();
+        });
+
+        // Auto focus on search input when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('searchInput').focus();
+        });
+    </script>
+</body>
+</html>
